@@ -1,0 +1,945 @@
+{
+ "profile": {
+  "name": "Aarav Menon",
+  "regNo": "RA2311003010123",
+  "batch": "2",
+  "semester": "5",
+  "dept": "Computer Science and Engineering",
+  "section": "F1"
+ },
+ "attendance": [
+  {
+   "code": "21CSC301T",
+   "title": "Database Management Systems",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 48,
+   "absent": 4,
+   "present": 44,
+   "percent": 91.67,
+   "isPortal": false
+  },
+  {
+   "code": "21CSC302J",
+   "title": "Operating Systems",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 52,
+   "absent": 15,
+   "present": 37,
+   "percent": 71.15,
+   "isPortal": false
+  },
+  {
+   "code": "21MAB301T",
+   "title": "Probability and Statistics",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 50,
+   "absent": 10,
+   "present": 40,
+   "percent": 80.0,
+   "isPortal": false
+  },
+  {
+   "code": "21CSE303T",
+   "title": "Machine Learning",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 40,
+   "absent": 13,
+   "present": 27,
+   "percent": 67.5,
+   "isPortal": false
+  },
+  {
+   "code": "21CSC304J",
+   "title": "Computer Networks",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 44,
+   "absent": 6,
+   "present": 38,
+   "percent": 86.36,
+   "isPortal": false
+  },
+  {
+   "code": "21LEM301T",
+   "title": "Universal Human Values",
+   "category": "Theory",
+   "slot": "A",
+   "conducted": 20,
+   "absent": 1,
+   "present": 19,
+   "percent": 95.0,
+   "isPortal": false
+  },
+  {
+   "code": "21CSC302J",
+   "title": "Operating Systems",
+   "category": "Practical",
+   "slot": "P",
+   "conducted": 30,
+   "absent": 6,
+   "present": 24,
+   "percent": 80.0,
+   "isPortal": false
+  },
+  {
+   "code": "21CSC304J",
+   "title": "Computer Networks",
+   "category": "Practical",
+   "slot": "P",
+   "conducted": 24,
+   "absent": 2,
+   "present": 22,
+   "percent": 91.67,
+   "isPortal": false
+  }
+ ],
+ "marks": [
+  {
+   "courseCode": "21CSC301T",
+   "type": "Theory",
+   "performance": "32.5/35",
+   "assessments": [
+    {
+     "title": "CLA-1",
+     "marks": "13.5",
+     "total": "15"
+    },
+    {
+     "title": "CLA-2",
+     "marks": "14",
+     "total": "15"
+    },
+    {
+     "title": "Quiz",
+     "marks": "5",
+     "total": "5"
+    }
+   ]
+  },
+  {
+   "courseCode": "21CSC302J",
+   "type": "Theory",
+   "performance": "16.5/30",
+   "assessments": [
+    {
+     "title": "CLA-1",
+     "marks": "7",
+     "total": "15"
+    },
+    {
+     "title": "CLA-2",
+     "marks": "9.5",
+     "total": "15"
+    }
+   ]
+  },
+  {
+   "courseCode": "21MAB301T",
+   "type": "Theory",
+   "performance": "25.5/35",
+   "assessments": [
+    {
+     "title": "CLA-1",
+     "marks": "11",
+     "total": "15"
+    },
+    {
+     "title": "CLA-2",
+     "marks": "10.5",
+     "total": "15"
+    },
+    {
+     "title": "Assignment",
+     "marks": "4",
+     "total": "5"
+    }
+   ]
+  },
+  {
+   "courseCode": "21CSE303T",
+   "type": "Theory",
+   "performance": "11.5/30",
+   "assessments": [
+    {
+     "title": "CLA-1",
+     "marks": "5.5",
+     "total": "15"
+    },
+    {
+     "title": "CLA-2",
+     "marks": "6",
+     "total": "15"
+    }
+   ]
+  },
+  {
+   "courseCode": "21CSC304J",
+   "type": "Theory",
+   "performance": "12/15",
+   "assessments": [
+    {
+     "title": "CLA-1",
+     "marks": "12",
+     "total": "15"
+    }
+   ]
+  },
+  {
+   "courseCode": "21CSC302J",
+   "type": "Practical",
+   "performance": "40/45",
+   "assessments": [
+    {
+     "title": "Lab Exp",
+     "marks": "18",
+     "total": "20"
+    },
+    {
+     "title": "Model Exam",
+     "marks": "22",
+     "total": "25"
+    }
+   ]
+  },
+  {
+   "courseCode": "21LEM301T",
+   "type": "Theory",
+   "performance": "N/A",
+   "assessments": []
+  }
+ ],
+ "schedule": {
+  "Day 1": {
+   "08:00 - 08:50": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   },
+   "03:10 - 04:00": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "03:10 - 04:00"
+   }
+  },
+  "Day 2": {
+   "08:00 - 08:50": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   }
+  },
+  "Day 3": {
+   "08:00 - 08:50": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "10:40 - 11:30"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Practical",
+    "room": "TP Lab 5",
+    "faculty": "Dr. Lakshmi N",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Practical",
+    "room": "TP Lab 5",
+    "faculty": "Dr. Lakshmi N",
+    "time": "02:20 - 03:10"
+   },
+   "03:10 - 04:00": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "03:10 - 04:00"
+   }
+  },
+  "Day 4": {
+   "08:00 - 08:50": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "01:25 - 02:15"
+   }
+  },
+  "Day 5": {
+   "08:00 - 08:50": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   }
+  }
+ },
+ "timetable": {
+  "Day 1": {
+   "08:00 - 08:50": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   },
+   "03:10 - 04:00": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "03:10 - 04:00"
+   }
+  },
+  "Day 2": {
+   "08:00 - 08:50": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   }
+  },
+  "Day 3": {
+   "08:00 - 08:50": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "10:40 - 11:30"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Practical",
+    "room": "TP Lab 5",
+    "faculty": "Dr. Lakshmi N",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Practical",
+    "room": "TP Lab 5",
+    "faculty": "Dr. Lakshmi N",
+    "time": "02:20 - 03:10"
+   },
+   "03:10 - 04:00": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "03:10 - 04:00"
+   }
+  },
+  "Day 4": {
+   "08:00 - 08:50": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "F",
+    "course": "Universal Human Values",
+    "code": "21LEM301T",
+    "type": "Theory",
+    "room": "UB 112",
+    "faculty": "Prof. Rahul D",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "01:25 - 02:15"
+   }
+  },
+  "Day 5": {
+   "08:00 - 08:50": {
+    "slot": "E",
+    "course": "Computer Networks",
+    "code": "21CSC304J",
+    "type": "Theory",
+    "room": "TP 404",
+    "faculty": "Dr. Lakshmi N",
+    "time": "08:00 - 08:50"
+   },
+   "08:50 - 09:40": {
+    "slot": "B",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Theory",
+    "room": "TP 402",
+    "faculty": "Dr. Arun Kumar",
+    "time": "08:50 - 09:40"
+   },
+   "09:45 - 10:35": {
+    "slot": "C",
+    "course": "Probability and Statistics",
+    "code": "21MAB301T",
+    "type": "Theory",
+    "room": "TP 210",
+    "faculty": "Dr. Meena S",
+    "time": "09:45 - 10:35"
+   },
+   "10:40 - 11:30": {
+    "slot": "D",
+    "course": "Machine Learning",
+    "code": "21CSE303T",
+    "type": "Theory",
+    "room": "TP 503",
+    "faculty": "Dr. Karthik V",
+    "time": "10:40 - 11:30"
+   },
+   "11:35 - 12:25": {
+    "slot": "A",
+    "course": "Database Management Systems",
+    "code": "21CSC301T",
+    "type": "Theory",
+    "room": "TP 401",
+    "faculty": "Dr. Priya Raman",
+    "time": "11:35 - 12:25"
+   },
+   "01:25 - 02:15": {
+    "slot": "P7",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "01:25 - 02:15"
+   },
+   "02:20 - 03:10": {
+    "slot": "P8",
+    "course": "Operating Systems",
+    "code": "21CSC302J",
+    "type": "Practical",
+    "room": "TP Lab 3",
+    "faculty": "Dr. Arun Kumar",
+    "time": "02:20 - 03:10"
+   }
+  }
+ },
+ "courses": {
+  "A": {
+   "code": "21CSC301T",
+   "name": "Database Management Systems",
+   "credits": "3",
+   "type": "Theory",
+   "faculty": "Dr. Priya Raman",
+   "room": "TP 401",
+   "slot": "A"
+  },
+  "B": {
+   "code": "21CSC302J",
+   "name": "Operating Systems",
+   "credits": "4",
+   "type": "Theory",
+   "faculty": "Dr. Arun Kumar",
+   "room": "TP 402",
+   "slot": "B"
+  },
+  "C": {
+   "code": "21MAB301T",
+   "name": "Probability and Statistics",
+   "credits": "4",
+   "type": "Theory",
+   "faculty": "Dr. Meena S",
+   "room": "TP 210",
+   "slot": "C"
+  },
+  "D": {
+   "code": "21CSE303T",
+   "name": "Machine Learning",
+   "credits": "3",
+   "type": "Theory",
+   "faculty": "Dr. Karthik V",
+   "room": "TP 503",
+   "slot": "D"
+  },
+  "E": {
+   "code": "21CSC304J",
+   "name": "Computer Networks",
+   "credits": "4",
+   "type": "Theory",
+   "faculty": "Dr. Lakshmi N",
+   "room": "TP 404",
+   "slot": "E"
+  },
+  "F": {
+   "code": "21LEM301T",
+   "name": "Universal Human Values",
+   "credits": "2",
+   "type": "Theory",
+   "faculty": "Prof. Rahul D",
+   "room": "UB 112",
+   "slot": "F"
+  },
+  "P": {
+   "code": "21CSC302J",
+   "name": "Operating Systems",
+   "credits": "4",
+   "type": "Practical",
+   "faculty": "Dr. Arun Kumar",
+   "room": "TP Lab 3",
+   "slot": "P"
+  },
+  "Q": {
+   "code": "21CSC304J",
+   "name": "Computer Networks",
+   "credits": "4",
+   "type": "Practical",
+   "faculty": "Dr. Lakshmi N",
+   "room": "TP Lab 5",
+   "slot": "Q"
+  }
+ },
+ "isPortal": false,
+ "dayOrder": "2"
+}

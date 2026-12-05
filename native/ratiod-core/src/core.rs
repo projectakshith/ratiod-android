@@ -177,6 +177,37 @@ impl Core {
             }
         }
     }
+    #[allow(clippy::type_complexity)]
+    fn fetch_sections(
+        &self,
+        service: Service,
+    ) -> (
+        Result<crate::models::AttendanceData>,
+        Result<crate::models::Profile>,
+        Result<Vec<crate::models::Marks>>,
+        Result<crate::models::TimetableData>,
+    ) {
+        let (portal, academia) = (&self.portal, &self.academia);
+        std::thread::scope(|scope| {
+            let a = scope.spawn(|| match service {
+                Service::Portal => portal.attendance(),
+                Service::Academia => academia.attendance(),
+            });
+            let p = scope.spawn(|| match service {
+                Service::Portal => portal.profile(),
+                Service::Academia => academia.profile(),
+            });
+            let m = scope.spawn(|| match service {
+                Service::Portal => portal.marks_components(),
+                Service::Academia => academia.marks(),
+            });
+            let t = scope.spawn(|| match service {
+                Service::Portal => portal.timetable(),
+                Service::Academia => academia.timetable(),
+            });
+            (join(a), join(p), join(m), join(t))
+        })
+    }
     fn refresh(&mut self, service: Service) -> Result<Value> {
         if service == Service::Academia {
             let mut timetable = self.academia.timetable();
@@ -192,41 +223,20 @@ impl Core {
             }));
         }
 
-        let mut attendance = match service {
-            Service::Portal => self.portal.attendance(),
-            Service::Academia => self.academia.attendance(),
-        };
-        if matches!(&attendance,Err(e)if matches!(e.code,ErrorCode::SessionExpired|ErrorCode::SessionConflict))
-        {
+        // Attendance goes out with the other sections instead of ahead of them, saving a round
+        // trip; marks only need it afterwards, to add the courses that have no marks yet.
+        let mut sections = self.fetch_sections(service);
+        if sections.0.as_ref().is_err_and(|e| matches!(e.code, ErrorCode::SessionExpired | ErrorCode::SessionConflict)) {
             self.reauthenticate(service)?;
-            attendance = match service {
-                Service::Portal => self.portal.attendance(),
-                Service::Academia => self.academia.attendance(),
-            };
+            sections = self.fetch_sections(service);
         }
+        let (attendance, profile, mut marks, timetable) = sections;
         let attendance = attendance?;
-        let (profile, marks, timetable) = std::thread::scope(|scope| {
-            let p = scope.spawn(|| match service {
-                Service::Portal => self.portal.profile(),
-                Service::Academia => self.academia.profile(),
-            });
-            let m = scope.spawn(|| match service {
-                Service::Portal => self.portal.marks(),
-                Service::Academia => self.academia.marks(),
-            });
-            let t = scope.spawn(|| match service {
-                Service::Portal => self.portal.timetable(),
-                Service::Academia => self.academia.timetable(),
-            });
-            (
-                p.join()
-                    .unwrap_or_else(|_| Err(CoreError::new(ErrorCode::InternalError))),
-                m.join()
-                    .unwrap_or_else(|_| Err(CoreError::new(ErrorCode::InternalError))),
-                t.join()
-                    .unwrap_or_else(|_| Err(CoreError::new(ErrorCode::InternalError))),
-            )
-        });
+        if service == Service::Portal
+            && let Ok(m) = marks.as_mut()
+        {
+            crate::portal::add_unmarked_courses(m, &attendance);
+        }
         if profile.as_ref().is_err_and(session_error)
             || marks.as_ref().is_err_and(session_error)
             || timetable.as_ref().is_err_and(session_error)
@@ -239,6 +249,9 @@ impl Core {
             }}),
         )
     }
+}
+fn join<T>(handle: std::thread::ScopedJoinHandle<'_, Result<T>>) -> Result<T> {
+    handle.join().unwrap_or_else(|_| Err(CoreError::new(ErrorCode::InternalError)))
 }
 fn session_error(error: &CoreError) -> bool {
     matches!(

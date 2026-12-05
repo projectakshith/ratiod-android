@@ -116,7 +116,13 @@ public class NativeCoreManager {
 
     private static void copyAsset(Context context, String assetPath, File destFile) {
         try {
-            if (destFile.exists() && destFile.length() > 0) {
+            // keep the copy only while it is newer than this install, so an app update can
+            // ship a new model/vocab
+            long installed = 0;
+            try {
+                installed = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+            } catch (Exception ignored) {}
+            if (destFile.exists() && destFile.length() > 0 && destFile.lastModified() >= installed) {
                 return;
             }
 

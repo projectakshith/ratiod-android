@@ -3,12 +3,10 @@ package com.ratiod.portalprobe;
 import android.util.Base64;
 import android.util.Log;
 
-import com.getcapacitor.JSArray;
-import com.getcapacitor.JSObject;
-import com.getcapacitor.Plugin;
-import com.getcapacitor.PluginCall;
-import com.getcapacitor.annotation.CapacitorPlugin;
-import com.getcapacitor.PluginMethod;
+import com.ratiod.portalprobe.compat.JSArray;
+import com.ratiod.portalprobe.compat.JSObject;
+import com.ratiod.portalprobe.compat.Plugin;
+import com.ratiod.portalprobe.compat.PluginCall;
 import com.ratiod.core.NativeCore;
 
 import org.json.JSONObject;
@@ -34,7 +32,6 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-@CapacitorPlugin(name = "PortalProbe")
 public class PortalProbePlugin extends Plugin {
     private static final String TAG = "PortalProbe";
 
@@ -56,21 +53,18 @@ public class PortalProbePlugin extends Plugin {
         NativeCoreManager.getInstance().init(getContext());
     }
 
-    @PluginMethod
     public void isNativeReady(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("ready", NativeCoreManager.getInstance().isReady());
         call.resolve(ret);
     }
 
-    @PluginMethod
     public void isNativeAvailable(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("available", NativeCore.isAvailable());
         call.resolve(ret);
     }
 
-    @PluginMethod
     public void nativeInvoke(PluginCall call) {
         JSObject req = call.getObject("request");
         String requestJson;
@@ -100,6 +94,19 @@ public class PortalProbePlugin extends Plugin {
         });
     }
 
+    /** HTTPS on 443 to the two SRM hosts only, with no userinfo in the URL. */
+    static boolean isAllowedSrmUrl(HttpUrl url) {
+        if (url == null || !url.isHttps() || url.port() != 443) return false;
+        if (!url.username().isEmpty() || !url.password().isEmpty()) return false;
+        String h = url.host();
+        return h.equals("sp.srmist.edu.in") || h.equals("academia.srmist.edu.in");
+    }
+
+    /** Exception messages can carry URLs (and so tokens): only the type leaves this class. */
+    private static String safeMsg(Exception e) {
+        return e == null ? "unknown error" : e.getClass().getSimpleName();
+    }
+
     private synchronized void initHttpClient() {
         inMemoryCookieJar.clear();
         httpClient = new OkHttpClient.Builder()
@@ -110,9 +117,9 @@ public class PortalProbePlugin extends Plugin {
                         if (existing == null) {
                             existing = new ArrayList<>();
                         }
-                        // Merge cookies in RAM
+                        // Merge cookies in RAM (same name + path replaces)
                         for (Cookie newC : cookies) {
-                            existing.removeIf(c -> c.name().equals(newC.name()));
+                            existing.removeIf(c -> c.name().equals(newC.name()) && c.path().equals(newC.path()));
                             existing.add(newC);
                         }
                         inMemoryCookieJar.put(url.host(), existing);
@@ -121,17 +128,26 @@ public class PortalProbePlugin extends Plugin {
                     @Override
                     public List<Cookie> loadForRequest(HttpUrl url) {
                         List<Cookie> cookies = inMemoryCookieJar.get(url.host());
-                        return cookies != null ? cookies : Collections.emptyList();
+                        if (cookies == null) return Collections.emptyList();
+                        long now = System.currentTimeMillis();
+                        cookies.removeIf(c -> c.expiresAt() < now);
+                        List<Cookie> out = new ArrayList<>();
+                        for (Cookie c : cookies) if (c.matches(url)) out.add(c);
+                        return out;
                     }
                 })
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
                 .followRedirects(true)
                 .followSslRedirects(true)
+                // same origin policy as the Rust transport: every hop, redirects included
+                .addNetworkInterceptor(chain -> {
+                    if (!isAllowedSrmUrl(chain.request().url())) throw new java.io.IOException("Blocked request to an unexpected host");
+                    return chain.proceed(chain.request());
+                })
                 .build();
     }
 
-    @PluginMethod
     public void checkReachability(PluginCall call) {
         new Thread(() -> {
             long start = System.currentTimeMillis();
@@ -155,13 +171,12 @@ public class PortalProbePlugin extends Plugin {
                 ret.put("ok", false);
                 ret.put("status", 0);
                 ret.put("latencyMs", latency);
-                ret.put("error", e.getMessage());
+                ret.put("error", safeMsg(e));
                 call.resolve(ret);
             }
         }).start();
     }
 
-    @PluginMethod
     public void loadCaptcha(PluginCall call) {
         new Thread(() -> {
             try {
@@ -264,13 +279,12 @@ public class PortalProbePlugin extends Plugin {
 
                 call.resolve(ret);
             } catch (Exception e) {
-                Log.e(TAG, "Error loading captcha: " + e.getMessage(), e);
-                call.reject("Error loading captcha: " + e.getMessage());
+                Log.e(TAG, "Error loading captcha: " + safeMsg(e), e);
+                call.reject("Error loading captcha: " + safeMsg(e));
             }
         }).start();
     }
 
-    @PluginMethod
     public void login(PluginCall call) {
         new Thread(() -> {
             try {
@@ -424,8 +438,8 @@ public class PortalProbePlugin extends Plugin {
                 call.resolve(ret);
 
             } catch (Exception e) {
-                Log.e(TAG, "Login exception: " + e.getMessage(), e);
-                call.reject("Login exception: " + e.getMessage());
+                Log.e(TAG, "Login exception: " + safeMsg(e), e);
+                call.reject("Login exception: " + safeMsg(e));
             }
         }).start();
     }
@@ -665,7 +679,7 @@ public class PortalProbePlugin extends Plugin {
             }
 
         } catch (Exception e) {
-            Log.e(TAG, "Error fetching portal timetable: " + e.getMessage());
+            Log.e(TAG, "Error fetching portal timetable: " + safeMsg(e));
         }
         return result;
     }
@@ -726,12 +740,11 @@ public class PortalProbePlugin extends Plugin {
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error fetching portal marks: " + e.getMessage());
+            Log.e(TAG, "Error fetching portal marks: " + safeMsg(e));
         }
         return marks;
     }
 
-    @PluginMethod
     public void getAttendance(PluginCall call) {
         new Thread(() -> {
             try {
@@ -783,13 +796,12 @@ public class PortalProbePlugin extends Plugin {
                 call.resolve(ret);
 
             } catch (Exception e) {
-                Log.e(TAG, "Error fetching attendance: " + e.getMessage(), e);
-                call.reject("Error fetching attendance: " + e.getMessage());
+                Log.e(TAG, "Error fetching attendance: " + safeMsg(e), e);
+                call.reject("Error fetching attendance: " + safeMsg(e));
             }
         }).start();
     }
 
-    @PluginMethod
     public void clearSession(PluginCall call) {
         initHttpClient();
         NativeCoreManager.getInstance().destroy();
@@ -798,7 +810,6 @@ public class PortalProbePlugin extends Plugin {
         call.resolve(ret);
     }
 
-    @PluginMethod
     public void getSessionState(PluginCall call) {
         JSObject ret = new JSObject();
         List<Cookie> cookies = inMemoryCookieJar.get("sp.srmist.edu.in");
@@ -1004,7 +1015,7 @@ public class PortalProbePlugin extends Plugin {
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error fetching academia attendance page: " + e.getMessage());
+            Log.e(TAG, "Error fetching academia attendance page: " + safeMsg(e));
         }
 
         try {
@@ -1072,7 +1083,7 @@ public class PortalProbePlugin extends Plugin {
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error fetching academia profile timetable: " + e.getMessage());
+            Log.e(TAG, "Error fetching academia profile timetable: " + safeMsg(e));
         }
 
         // 3. Fetch Unified Time Table for batch grid
@@ -1175,13 +1186,12 @@ public class PortalProbePlugin extends Plugin {
                 }
             }
         } catch (Exception e) {
-            Log.e(TAG, "Error fetching academia unified timetable grid: " + e.getMessage());
+            Log.e(TAG, "Error fetching academia unified timetable grid: " + safeMsg(e));
         }
 
         return data;
     }
 
-    @PluginMethod
     public void loginAcademia(PluginCall call) {
         new Thread(() -> {
             try {
@@ -1245,6 +1255,11 @@ public class PortalProbePlugin extends Plugin {
                     if (dataObj != null && dataObj.has("access_token")) {
                         String token = dataObj.getString("access_token");
                         String redirectUrl = dataObj.getString("oauthorize_uri");
+                        // never append the token to a URL that isn't SRM over HTTPS
+                        if (!isAllowedSrmUrl(HttpUrl.parse(redirectUrl))) {
+                            call.reject("Academia login error: unexpected redirect");
+                            return;
+                        }
                         String finalAuthUrl = redirectUrl + "&access_token=" + token;
 
                         Request finalReq = new Request.Builder()
@@ -1295,13 +1310,12 @@ public class PortalProbePlugin extends Plugin {
                     call.resolve(err);
                 }
             } catch (Exception e) {
-                Log.e(TAG, "Academia login error: " + e.getMessage(), e);
-                call.reject("Academia login error: " + e.getMessage());
+                Log.e(TAG, "Academia login error: " + safeMsg(e), e);
+                call.reject("Academia login error: " + safeMsg(e));
             }
         }).start();
     }
 
-    @PluginMethod
     public void getAcademiaAttendance(PluginCall call) {
         new Thread(() -> {
             try {
@@ -1317,8 +1331,8 @@ public class PortalProbePlugin extends Plugin {
                 ret.put("timetable", fullData.getJSObject("schedule"));
                 call.resolve(ret);
             } catch (Exception e) {
-                Log.e(TAG, "Error fetching academia attendance: " + e.getMessage(), e);
-                call.reject("Error fetching academia attendance: " + e.getMessage());
+                Log.e(TAG, "Error fetching academia attendance: " + safeMsg(e), e);
+                call.reject("Error fetching academia attendance: " + safeMsg(e));
             }
         }).start();
     }

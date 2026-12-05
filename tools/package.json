@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "description": "Generators for the committed Kotlin icon and avatar data. Run `npm install` here first.",
+  "type": "module",
+  "scripts": {
+    "croodles": "node gen-croodles.mjs ../android/app/src/main/java/com/ratiod/portalprobe/ui/avatar/CroodlesData.kt"
+  },
+  "devDependencies": {
+    "@dicebear/core": "9.4.3",
+    "@dicebear/croodles": "9.4.3",
+    "lucide-react": "0.475.0"
+  }
+}

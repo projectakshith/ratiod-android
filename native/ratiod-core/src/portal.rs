@@ -78,10 +78,31 @@ impl Portal {
         crate::portal_parsers::timetable(page.authenticated()?)
     }
     pub fn marks(&self) -> Result<Vec<crate::models::Marks>> {
+        self.marks_with(None)
+    }
+    /// [`marks`] reusing an attendance snapshot the caller already fetched, which saves a
+    /// sequential round trip at the end of the slowest refresh branch.
+    pub fn marks_with(&self, known: Option<&AttendanceData>) -> Result<Vec<crate::models::Marks>> {
+        let mut marks = self.marks_components()?;
+        let fetched;
+        let attendance = match known {
+            Some(a) => a,
+            None => {
+                fetched = self.attendance()?;
+                &fetched
+            }
+        };
+        add_unmarked_courses(&mut marks, attendance);
+        Ok(marks)
+    }
+    /// The marks page and its per-subject component pages, without the attendance-only courses,
+    /// so a refresh can fetch it at the same time as attendance.
+    pub fn marks_components(&self) -> Result<Vec<crate::models::Marks>> {
         let html = self.page("/students/report/studentInternalMarkDetails.jsp")?;
         let mut subjects = crate::portal_parsers::marks_main(&html)?;
-        // Bounded fan-out. Component request failures become a section failure.
-        for batch in subjects.chunks_mut(4) {
+        // Bounded fan-out (8 covers a normal semester in one round). Component request
+        // failures become a section failure.
+        for batch in subjects.chunks_mut(8) {
             std::thread::scope(|scope| -> Result<()> {
                 let jobs:Vec<_>=batch.iter_mut().map(|subject| scope.spawn(|| -> Result<()> {
                     if let Some(id)=&subject.id {
@@ -98,24 +119,7 @@ impl Portal {
                 Ok(())
             })?;
         }
-        let mut marks: Vec<_> = subjects.into_iter().map(|s| s.marks).collect();
-        for course in self.attendance()?.attendance {
-            if !marks
-                .iter()
-                .any(|m| m.course_code.eq_ignore_ascii_case(&course.code))
-            {
-                marks.push(crate::models::Marks {
-                    course_code: course.code,
-                    title: Some(course.title),
-                    kind: "Internal".into(),
-                    performance: "N/A".into(),
-                    assessments: vec![],
-                    total_got: None,
-                    total_max: None,
-                });
-            }
-        }
-        Ok(marks)
+        Ok(subjects.into_iter().map(|s| s.marks).collect())
     }
     pub(crate) fn login(
         &mut self,
@@ -377,6 +381,26 @@ impl Portal {
         parsers::portal_attendance(page.authenticated()?)
     }
 }
+/// Courses with attendance but no marks yet still get a row, as the portal's own page shows them.
+pub(crate) fn add_unmarked_courses(marks: &mut Vec<crate::models::Marks>, attendance: &AttendanceData) {
+    for course in attendance.attendance.iter().cloned() {
+        if !marks
+            .iter()
+            .any(|m| m.course_code.eq_ignore_ascii_case(&course.code))
+        {
+            marks.push(crate::models::Marks {
+                course_code: course.code,
+                title: Some(course.title),
+                kind: "Internal".into(),
+                performance: "N/A".into(),
+                assessments: vec![],
+                total_got: None,
+                total_max: None,
+            });
+        }
+    }
+}
+
 pub(crate) fn capture(text: &str, pattern: &str) -> Option<String> {
     Regex::new(pattern)
         .expect("static regex")

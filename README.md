@@ -1,150 +1,52 @@
 <img width="1867" height="369" alt="ratio'd" src="https://github.com/user-attachments/assets/cf152291-6290-431a-bf97-448f42a21586" />
 
-<div align="center">
+# ratio'd for Android
 
-### built for speed.
+The SRM student dashboard as a native Android app: attendance, marks, timetable and the academic calendar, synced straight from Academia and the Student Portal.
 
-> ratio'd is a dashboard built by students, for students. this is its standalone android app, with the same tools and themes, packaged for your phone.
+It's Kotlin and Jetpack Compose on top of a small Rust core that handles the SRM logins and parsing. Account data never leaves your phone.
 
-[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
-[![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+## Get it
 
-<img src="public/screenshots/mobile.jpeg" width="42%" />
-&nbsp;&nbsp;
-<img src="public/screenshots/attendance.jpeg" width="42%" />
+Grab the latest APK from [Releases](https://github.com/projectakshith/ratiod-android/releases/latest) and allow installs from your browser or file manager when Android asks. After that the app updates itself: it checks GitHub Releases and hands the new APK to Android's installer.
 
-</div>
+## What it does
 
----
+- **Attendance**, with how many classes you can skip or need to attend, and a predictor for planned leave or OD.
+- **Marks**, with every assessment and a target calculator for the grade you want.
+- **Timetable** for each day order, custom classes, cancellations, and an image export you can save or share.
+- **Calendar** with day orders, holidays and exams.
+- **Class reminders** before each class, as local notifications.
+- **Two styles**, minimalist and brutalist, each with its themes.
 
-## what's this
+## Building
 
-ratio'd for Android brings the SRM student dashboard to a standalone app. the interface and academic tools are bundled on your device, while native networking connects to SRM Academia and the Student Portal.
+You'll need the Android SDK and NDK, Rust (stable) and [`cargo-ndk`](https://github.com/bbqsrc/cargo-ndk) (`rustup target add aarch64-linux-android x86_64-linux-android`). Gradle builds the Rust core itself.
 
-Academia provides your profile and timetable. the Student Portal provides attendance and marks. account data stays on your device.
-
----
-
-## features
-
-| feature | what it does |
-|---|---|
-| **student portal sync** | refreshes attendance and marks from the Student Portal |
-| **academia timetable** | loads your profile and timetable from Academia |
-| **offline first** | keeps the app interface and saved data available on your device |
-| **attendance predictor** | calculates how many classes you can miss while meeting your target |
-| **marks target** | estimates the marks needed to reach your target grade |
-| **class reminders** | schedules local notifications for upcoming classes |
-| **built-in updater** | downloads signed APK updates from GitHub Releases |
-| **ratio'd themes** | use the minimalist or brutalist interface |
-
----
-
-## architecture
-
-```
-android app
-    │
-    ├──▶ bundled ratio'd interface
-    │       └── Next.js, React, Tailwind CSS
-    │
-    ├──▶ Capacitor native bridge
-    │       ├── portal networking and local session storage
-    │       ├── class reminder notifications
-    │       └── APK update and installation flow
-    │
-    ├──▶ SRM Academia       (profile and timetable)
-    ├──▶ SRM Student Portal (attendance and marks)
-    └──▶ GitHub Releases    (app updates)
+```sh
+cd android && ./gradlew assembleRelease
 ```
 
----
+Without signing variables the release build is signed with your debug key. Set `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` to sign it for real. Pushing a `vMAJOR.MINOR.PATCH` tag builds a signed APK in CI and attaches it to a release, using the same values as repository secrets.
 
-## stack
+Debug builds can load made-up demo data, which is handy for checking screens without an SRM account:
 
-| layer | tech |
-|---|---|
-| frontend | Next.js, React, TypeScript, Tailwind CSS, Framer Motion |
-| native bridge | Capacitor 7 |
-| android | Kotlin/Java, Android SDK, Gradle |
-| portal networking | native HTTP clients and Rust core |
-| notifications | Android local notifications |
-| updates | GitHub Releases and Android Package Installer |
-
----
-
-## project structure
-
-```
-ratiod-android/
-├── src/                  # app pages, themes, components, and data logic
-├── public/               # bundled assets, fonts, and screenshots
-├── android/              # native Android app and Capacitor plugins
-├── native/               # Rust core and native libraries
-├── capacitor.config.ts   # Capacitor configuration
-└── next.config.ts         # static export configuration
+```sh
+adb shell am start -n com.ratiod.portalprobe/.MainActivity --es seed demo
 ```
 
----
+The academic calendar lives in `android/app/src/main/assets/calendar_data.json`. `tools/` has the scripts that generate the icon and avatar Kotlin; run `npm install` there first.
 
-## setup (local)
+## Layout
 
-### 1. clone
+- `android/`: the app (Kotlin, Compose).
+- `native/ratiod-core`: logins, portal and Academia parsing, the sync (Rust).
+- `native/tinyocr`: on-device CAPTCHA reading for the portal.
+- `tools/`: code generators and an APK check.
 
-```bash
-git clone https://github.com/projectakshith/ratiod-android
-cd ratiod-android
-```
+## Thanks
 
-### 2. install dependencies
+- [Lucide](https://lucide.dev) for the icons (ISC) and [DiceBear](https://dicebear.com) Croodles by Vijay Verma for the avatars (CC BY 4.0).
+- Afacad, Montserrat and Frank Ruhl Libre fonts (OFL, licences in `android/app/src/main/assets/licenses/fonts`).
 
-```bash
-npm install
-```
-
-### 3. build the app
-
-```bash
-npm run build
-npx cap sync android
-cd android
-./gradlew assembleDebug
-```
-
-the debug APK is at `android/app/build/outputs/apk/debug/app-debug.apk`.
-
----
-
-## releases
-
-Android builds are published as signed APKs on [GitHub Releases](https://github.com/projectakshith/ratiod-android/releases). Install an APK and allow installs from the app you used to download it when Android prompts you.
-
-The in-app updater checks for releases after portal refresh, downloads the APK, and asks Android to install it. Android requires the user to confirm the installation.
-
-Tagged releases use the `vMAJOR.MINOR.PATCH` format. Pushing a version tag starts the GitHub Actions build and attaches the APK to the release. Release signing secrets must be configured in the repository to build an upgrade that installs over an existing release.
-
----
-
-## contributing
-
-this is a student project. if you find a bug or want to add something:
-
-1. fork it
-2. create a branch for your change
-3. open a pull request
-
----
-
-## disclaimer
-
-ratio'd is not affiliated with SRM in any way. we don't own the portals. use it at your own risk, gng.
-
----
-
-<div align="center">
-
-star if you loved this hehe uwu
-
-</div>
+ratio'd isn't affiliated with SRM. Use it at your own risk.

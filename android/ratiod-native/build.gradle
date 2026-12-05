@@ -1,18 +1,34 @@
-apply plugin: 'com.android.library'
+plugins { id 'com.android.library' }
 
 def workspace = rootProject.projectDir.parentFile
 def abis = ['arm64-v8a', 'x86_64']
 def runtimeSha = '07a8f71ef890afed8c6087a56220e6d558a492804276ee2dd7cb7f6262242027'
 def modelSha = '82367bed329cace83f9828c907fab2fbd81c35c4caa695d99a57e9bc7e5ff948'
 def vocabSha = '0ba87b0dc21dec2de3f88b1612b36e3150a776122c6012f538b3d482265c9563'
+// AGP 9 dropped android.sdkDirectory from the DSL; resolve it the way the SDK tools do.
+def sdkDir = {
+    def props = new Properties()
+    def lp = rootProject.file('local.properties')
+    if (lp.exists()) lp.withInputStream { props.load(it) }
+    def path = props.getProperty('sdk.dir') ?: System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+    path ? new File(path) : new File('/nonexistent')
+}()
+def gen = { String p -> layout.buildDirectory.dir(p).get().asFile }
 def sha256 = { File f -> java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+
+// Pinned NDK, falling back to the newest installed one so local builds still get the Rust core.
+def pinnedNdk = '28.2.13676358'
+def versionKey = { String v -> v.tokenize('.').collect { it.isInteger() ? String.format('%08d', it.toInteger()) : it }.join('.') }
+def ndkName = new File(sdkDir, "ndk/${pinnedNdk}").exists() ? pinnedNdk :
+    new File(sdkDir, 'ndk').listFiles()?.findAll { it.isDirectory() }?.collect { it.name }?.max { versionKey(it) }
+def targetNdkDir = ndkName ? new File(sdkDir, "ndk/${ndkName}") : new File('/nonexistent')
 
 android {
     namespace 'com.ratiod.core'
     compileSdk rootProject.ext.compileSdkVersion
-    def ndkCheck = new File(android.sdkDirectory, 'ndk/28.2.13676358')
+    def ndkCheck = targetNdkDir
     if (ndkCheck.exists()) {
-        ndkVersion '28.2.13676358'
+        ndkVersion ndkName
     }
     defaultConfig {
         minSdk rootProject.ext.minSdkVersion
@@ -23,11 +39,11 @@ android {
     }
     sourceSets {
         main {
-            jniLibs.srcDir layout.buildDirectory.dir('generated/ort')
-            assets.srcDir layout.buildDirectory.dir('generated/assets')
+            jniLibs.srcDir gen('generated/ort')
+            assets.srcDir gen('generated/assets')
         }
-        debug.jniLibs.srcDir layout.buildDirectory.dir('generated/rust/debug')
-        release.jniLibs.srcDir layout.buildDirectory.dir('generated/rust/release')
+        debug.jniLibs.srcDir gen('generated/rust/debug')
+        release.jniLibs.srcDir gen('generated/rust/release')
     }
 }
 
@@ -64,6 +80,7 @@ tasks.register('packageCoreAssets') {
 }
 
 def cargoBin = [
+    new File(System.getProperty("user.home"), ".cargo/bin/cargo.exe").absolutePath,
     new File(System.getProperty("user.home"), ".cargo/bin/cargo").absolutePath,
     "/usr/local/bin/cargo",
     "/opt/homebrew/bin/cargo",
@@ -77,8 +94,8 @@ try {
     hasCargo = proc.exitValue() == 0
 } catch (Exception ignored) {}
 
-def targetNdkDir = new File(android.sdkDirectory, 'ndk/28.2.13676358')
 def canBuildRust = targetNdkDir.exists() && hasCargo
+if (!canBuildRust) logger.warn("ratiod-native: skipping Rust core (ndk=${targetNdkDir.exists()}, cargo=${hasCargo}); TinyOCR will be unavailable")
 
 ['debug', 'release'].each { variant ->
     if (canBuildRust) {
@@ -90,7 +107,7 @@ def canBuildRust = targetNdkDir.exists() && hasCargo
             }, new File(workspace, 'Cargo.toml'), new File(workspace, 'Cargo.lock'), new File(workspace, 'rust-toolchain.toml'))
             outputs.dir layout.buildDirectory.dir("generated/rust/${variant}")
             def cargoDir = new File(System.getProperty("user.home"), ".cargo/bin").absolutePath
-            environment 'PATH', "${cargoDir}:/usr/local/bin:/opt/homebrew/bin:${System.getenv('PATH') ?: ''}"
+            environment 'PATH', [cargoDir, '/usr/local/bin', '/opt/homebrew/bin', System.getenv('PATH') ?: ''].join(File.pathSeparator)
             environment 'ANDROID_NDK_HOME', targetNdkDir.absolutePath
             // Native libraries must support 16 KB devices, including the Rust ELF.
             environment 'CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS', '-C link-arg=-Wl,-z,max-page-size=16384'
